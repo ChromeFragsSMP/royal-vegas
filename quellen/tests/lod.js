@@ -1,0 +1,3 @@
+const {open}=require('./pw.js');(async()=>{const G=await open(__dirname+'/ea.html',900,500);
+ const r=await G.ev(async()=>{startGame();filmCut();const out={};for(const n in PEO.C){const C=PEO.C[n];out[n]=Object.keys(C).filter(k=>Array.isArray(C[k])||C[k]&&C[k].isBufferGeometry).map(k=>Array.isArray(C[k])?k+':'+C[k].map(q=>q&&q.isBufferGeometry?(()=>{const m=q.attributes.aMeta,c={};const I=q.index.array;for(let i=0;i<I.length;i+=3){const p=m.getX(I[i]);c[p]=(c[p]||0)+1}return JSON.stringify(c)})():'').join(' / '):k);}return out});
+ for(const k in r)console.log(k,r[k].join(' ').slice(0,420));await G.b.close();})()

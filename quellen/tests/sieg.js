@@ -1,0 +1,5 @@
+// Gewinnfilm: jede Einstellung in echter Reihenfolge, Zeit läuft in festen kleinen Schritten, Bild an festen Stellen
+const {open}=require('./pw.js');const [,,W,H,g,at='.9,1.6,2.6']=process.argv;(async()=>{const G=await open(__dirname+'/ea.html',+W,+H);
+ await G.ev(async([g,q])=>{state.gfx='niedrig';setGfx('niedrig');gfx.dprK=.5;sizeTargets();state.muVol=0;window.F2=()=>new Promise(r=>requestAnimationFrame(r));startGame();await F2();filmCut();RG.seen[g]=1;enterGame(g);const t=performance.now();while((mode!=='game'||camAnim||fading||RG.cam)&&performance.now()-t<6000)await F2();winFilm(g);},[g]);
+ for(const s of at.split(',')){await G.ev(async s=>{const t0=performance.now();while(RG.cam&&(()=>{let a=0;for(let i=0;i<RG.cam.i;i++)a+=RG.cam.list[i].sec;return a+RG.cam.t<s})()&&performance.now()-t0<20000)await F2();if(RG.cam)RG.cam.freeze=1;gfx.dprK=1;setGfx('hoch');await F2();await F2()},+s);await G.snap(`s/g-${W}-${g}-${s.replace('.','')}.png`);await G.ev(async()=>{gfx.dprK=.5;setGfx('niedrig');if(RG.cam)RG.cam.freeze=0})}
+ console.log([...new Set(G.errs)].slice(0,4));await G.b.close();})().catch(e=>{console.log('ABBRUCH',e.message.slice(0,300));process.exit(1)});

@@ -1,0 +1,4 @@
+const {open}=require('./pw.js');(async()=>{const G=await open(__dirname+'/ea.html',960,600);const sl=ms=>new Promise(r=>setTimeout(r,ms));
+ await G.ev(async()=>{state.gfx='mittel';setGfx('mittel');state.muVol=0;state.balance=9000;window.F2=()=>new Promise(r=>requestAnimationFrame(r));startGame();await F2();filmCut();openWard();await new Promise(r=>setTimeout(r,1500));WARD.tab='fig';WARD.try=null;wardDraw();await new Promise(r=>setTimeout(r,4000));document.querySelector('#lower').classList.remove('on')});await G.snap('s/wd-0.png');
+ const ids=await G.ev(()=>FIGS.slice());let i=1;for(const f of ids.slice(1)){await G.ev(async f=>{document.querySelector('#wItems [data-f="'+f+'"]').click();await new Promise(r=>setTimeout(r,1300));for(let i=0;i<6;i++)await F2()},f);await G.snap(`s/wd-${i++}.png`)}
+ console.log(ids.join(),[...new Set(G.errs)].slice(0,3));await G.b.close()})().catch(e=>{console.log('ABBRUCH',e.message.slice(0,300));process.exit(1)});

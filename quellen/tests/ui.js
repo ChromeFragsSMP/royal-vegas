@@ -1,0 +1,5 @@
+// node ui.js praefix W H "js" [name] : Seite öffnen, Code ausführen, Bild machen; mehrere Paare hintereinander möglich
+const {open}=require('./pw.js');const [,,out,W,H,...S]=process.argv;(async()=>{const G=await open(__dirname+'/ea.html',+W,+H,{dpr:+(process.env.DPR||1),save:process.env.SAVE?JSON.parse(process.env.SAVE):null,calm:!!process.env.CALM});
+ await G.ev(async g=>{state.gfx=g;setGfx(g);state.muVol=0;window.F2=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));window.SL2=ms=>new Promise(r=>setTimeout(r,ms));if(!window.KEEP){startGame();await F2();filmCut();hush();}},process.env.G||'niedrig');
+ for(let i=0;i<S.length;i+=2){const r=await G.ev(async c=>await (new Function('return (async()=>{'+c+'})()'))(),S[i]);if(r!==undefined)console.log(S[i+1],'→',typeof r==='string'?r:JSON.stringify(r));await G.ev(async()=>{for(let i=0;i<3;i++)await F2();});await G.snap(`s/${out}-${S[i+1]}.png`);}
+ console.log(out,'Fehler',[...new Set(G.errs)].slice(0,6));await G.b.close();})().catch(e=>{console.log('ABBRUCH',e.message.slice(0,400));process.exit(1)});
